@@ -77,81 +77,6 @@ const Contact = () => {
 
                 <div className="grid md:grid-cols-2 gap-12">
                     <FadeIn delay={100}>
-                        <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                {/* Champ Nom */}
-                                <div className="space-y-2">
-                                    <label htmlFor="name" className="block text-sm font-medium text-white/80 mb-2">
-                                        Name
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 transition-colors"
-                                        placeholder="Your name"
-                                    />
-                                </div>
-
-                                {/* Champ Email */}
-                                <div className="space-y-2">
-                                    <label htmlFor="email" className="block text-sm font-medium text-white/80 mb-2">
-                                        Email
-                                    </label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 transition-colors"
-                                        placeholder="your.email@example.com"
-                                    />
-                                </div>
-
-                                {/* Champ Message */}
-                                <div className="space-y-2">
-                                    <label htmlFor="message" className="block text-sm font-medium text-white/80 mb-2">
-                                        Message
-                                    </label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        rows={5}
-                                        className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 transition-colors resize-none"
-                                        placeholder="Tell me about your project..."
-                                    />
-                                </div>
-
-                                {/* Bouton Envoyer */}
-                                <button
-                                    type="submit"
-                                    className="group w-full px-6 py-3 bg-linear-to-r from-primary/10 to-primary text-white rounded-xl font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
-                                >
-                                    <span>Send Message</span>
-                                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                                </button>
-
-                                {/* Message de statut dynamique */}
-                                {status.message && (
-                                    <div className={`p-4 rounded-xl ${status.type === 'success'
-                                            ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-                                            : 'bg-red-500/10 border border-red-500/20 text-red-400'
-                                        }`}>
-                                        {status.message}
-                                    </div>
-                                )}
-                            </form>
-                        </div>
-                    </FadeIn>
-                    {/* Colonne Droite : Informations de Contact */}
-                    <FadeIn delay={200}>
-                        <div className="flex flex-col space-y-8">
-
                             {/* Titre */}
                             <div>
                                 <h2 className="text-3xl font-semibold text-white mb-3">
@@ -162,6 +87,12 @@ const Contact = () => {
                                     to be part of your vision. Feel free to reach out!
                                 </p>
                             </div>
+                    </FadeIn>
+                    {/* Colonne Droite : Informations de Contact */}
+                    <FadeIn delay={200}>
+                        <div className="flex flex-col space-y-8">
+
+
 
                             {/* Email Card */}
                             <div className="flex items-center gap-5 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition">

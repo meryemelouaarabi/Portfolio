@@ -21,13 +21,13 @@ export const PERSONAL_INFO = {
 };
 
 export const SOCIAL_LINKS = {
-  linkedin: 'https://linkedin.com/in/meryem-el-ouaarabi',
+  linkedin: 'https://www.linkedin.com/in/elouaarabi-meryem',
 
 };
 
 export const STATS = [
   { label: 'Years of Study', value: '4+' },
-  { label: 'School & Personal Projects', value: '10+' },
+  { label: 'School & Personal Projects', value: '11+' },
   { label: 'Technologies & Tools', value: '38+' },
   { label: 'Project Performance', value: '98%' }
 ];

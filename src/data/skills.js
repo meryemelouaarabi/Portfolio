@@ -18,8 +18,8 @@ export const skills = [
 
   // 3. Backend Development
   { id: 14, name: 'Node.js', category: 'Backend', icon: 'Server', level: 'Intermediate' },
-  { id: 15, name: 'Laravel', category: 'Backend', icon: 'Code2', level: 'Intermediate' },
-  { id: 16, name: 'Spring Boot', category: 'Backend', icon: 'Server', level: 'Intermediate' },
+  { id: 15, name: 'Laravel', category: 'Backend', icon: 'Code2', level: 'Advanced' },
+  { id: 16, name: 'Spring Boot', category: 'Backend', icon: 'Server', level: 'Advanced' },
   { id: 17, name: 'Flask', category: 'Backend', icon: 'Server', level: 'Intermediate' },
   { id: 18, name: 'JWT', category: 'Backend', icon: 'Key', level: 'Intermediate' },
 
