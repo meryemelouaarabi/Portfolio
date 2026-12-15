@@ -1,0 +1,163 @@
+import React, { useState } from 'react';
+import { Mail, MapPin, Github, Linkedin, Twitter, Send, MessageSquare } from 'lucide-react';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '../../utils/constants';
+import FadeIn from '../animations/Fadein';
+
+const Contact = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        message: ''
+    });
+
+    const [status, setStatus] = useState({ type: '', message: '' });
+
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        // Validation des champs vides
+        if (!formData.name || !formData.email || !formData.message) {
+            setStatus({ type: 'error', message: 'Please fill in all fields' });
+            return;
+        }
+
+        // Validation de l'email via Regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+            setStatus({ type: 'error', message: 'Please enter a valid email' });
+            return;
+        }
+
+        // Simulation d'envoi réussi
+        setStatus({ type: 'success', message: "Message sent successfully! I'll get back to you soon." });
+        setFormData({ name: '', email: '', message: '' });
+
+        // Réinitialisation du message de statut après 5 secondes
+        setTimeout(() => setStatus({ type: '', message: '' }), 5000);
+    };
+
+    const socialIcons = {
+        github: Github,
+        linkedin: Linkedin,
+        twitter: Twitter
+    };
+
+    return (
+        <section id="contact" className="relative py-20 bg-black overflow-hidden">
+            {/* Éléments d'arrière-plan (Cercles flous) */}
+            <div className="absolute inset-0 overflow-hidden">
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 opacity-30 rounded-full blur-3xl" />
+                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/20 opacity-30 rounded-full blur-3xl" />
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 opacity-20 rounded-full blur-3xl" />
+            </div>
+
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* En-tête de la section */}
+                <FadeIn delay={0}>
+                    <div className="text-center mb-16">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-4">
+                            <MessageSquare className="w-4 h-4 text-primary" />
+                            <span className="text-sm text-primary font-medium tracking-wider uppercase">Get In Touch</span>
+                        </div>
+                        <h2 className="text-4xl lg:text-5xl font-normal text-white mb-4">
+                            Let's Work Together
+                        </h2>
+                        <p className="text-lg text-white/60 max-w-2xl mx-auto">
+                            Have a project in mind? Let's discuss how we can bring your ideas to life.
+                        </p>
+                    </div>
+                </FadeIn>
+
+                <div className="grid md:grid-cols-2 gap-12">
+                    <FadeIn delay={100}>
+                            {/* Titre */}
+                            <div>
+                                <h2 className="text-3xl font-semibold text-white mb-3">
+                                    Let's Connect
+                                </h2>
+                                <p className="text-white/50 max-w-md">
+                                    I'm always open to discussing new projects, creative ideas, or opportunities
+                                    to be part of your vision. Feel free to reach out!
+                                </p>
+                            </div>
+                    </FadeIn>
+                    {/* Colonne Droite : Informations de Contact */}
+                    <FadeIn delay={200}>
+                        <div className="flex flex-col space-y-8">
+
+
+
+                            {/* Email Card */}
+                            <div className="flex items-center gap-5 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition">
+
+                                <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
+                                    <Mail className="w-6 h-6 text-primary" />
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-white/40 mb-1">Email</p>
+                                    <a
+                                        href={`mailto:${PERSONAL_INFO.email}`}
+                                        className="text-white text-lg hover:text-primary transition"
+                                    >
+                                        {PERSONAL_INFO.email}
+                                    </a>
+                                </div>
+
+                            </div>
+
+                            {/* Location Card */}
+                            <div className="flex items-center gap-5 bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-primary/40 transition">
+
+                                <div className="p-4 bg-primary/10 rounded-xl border border-primary/20">
+                                    <MapPin className="w-6 h-6 text-primary" />
+                                </div>
+
+                                <div>
+                                    <p className="text-sm text-white/40 mb-1">Location</p>
+                                    <p className="text-white text-lg">
+                                        {PERSONAL_INFO.location}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            {/* Social */}
+                            <div>
+                                <p className="text-sm text-white/40 mb-4">Connect with me</p>
+
+                                <div className="flex gap-4">
+                                    {Object.entries(SOCIAL_LINKS).map(([platform, url]) => {
+                                        const Icon = socialIcons[platform.toLowerCase()];
+
+                                        return Icon ? (
+                                            <a
+                                                key={platform}
+                                                href={url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="p-4 bg-white/5 border border-white/10 rounded-xl text-white/60 hover:text-primary hover:border-primary transition"
+                                            >
+                                                <Icon className="w-5 h-5" />
+                                            </a>
+                                        ) : null;
+                                    })}
+                                </div>
+                            </div>
+
+                        </div>
+                    </FadeIn>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Contact;
