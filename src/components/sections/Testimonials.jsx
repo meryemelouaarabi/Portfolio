@@ -70,10 +70,10 @@ return (
                       {/* Image Section */}
                       <div className="relative w-full md:w-1/3">
                         <div className="relative h-72 rounded-2xl overflow-hidden">
-                          <img 
+                          <img
                             src={testimonial.image}
-                        
-                            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                            alt={testimonial.company}
+                            className="w-full h-full object-cover"
                           />
                           
                           {/* Logo Overlay */}

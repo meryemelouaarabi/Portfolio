@@ -36,7 +36,7 @@ export const testimonials = [
     id: 4,
     
     position: 'Web and Mobile Development Intern',
-    image: '/images/testimonials/tasmimweb.png',
+    image: '/images/testimonials/accueiltasmimweb.png',
     location: '9th Street, Casablanca, Casablanca-Settat, Morocco',
   
     company: 'TasmimWeb',
