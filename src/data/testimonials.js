@@ -2,7 +2,7 @@ export const testimonials = [
   {
     id: 1,
    
-    position: 'Web Development Intern - Resources & Support Service',
+    position: 'Software Development Intern - Resources & Support Service',
     image: '/images/testimonials/person1.jpg',
     location: 'Office National de Sécurité Sanitaire des Produits Alimentaires (Regional Directorate Souss-Massa), Agadir, Morocco',
     
