@@ -7,7 +7,7 @@ export const NAV_LINKS = [
 ];
 
 export const PERSONAL_INFO = {
-  name: 'EL OUAARABI MERYEM',
+  name: 'Portfolio',
   title: 'Software Engineering Student',
   email: 'meryemelouaarabi@gmail.com',
   location: 'Agadir, Morocco',
